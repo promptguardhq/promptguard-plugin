@@ -86,7 +86,7 @@ Testing is manual. There is no automated test suite for Cursor plugins.
 |---|---|
 | **Rules** | Open a file with LLM imports (e.g., `import openai`). The agent should suggest PromptGuard when writing LLM code. |
 | **Skills** | Ask the agent: "Add PromptGuard to this project". It should follow the skill playbook. Invoke `promptguard-scan` and `promptguard-secure` by name (`/promptguard:promptguard-scan` in Claude Code). |
-| **MCP tools** | Open the MCP panel in your agent's settings. Verify the `promptguard` server (`https://api.promptguard.co/mcp`) is listed and its tools appear (`promptguard_scan_text`, `promptguard_redact`, `promptguard_status`, `promptguard_scan_code`); sign in when a tool asks. |
+| **MCP tools** | Open the MCP panel in your agent's settings. Verify the `promptguard` server (`https://api.promptguard.co/mcp`) is listed and its tools appear (the README's "MCP tools" table lists them); sign in when a tool asks. |
 | **Agents** | Select the "LLM Security Reviewer" agent and ask it to review code. |
 
 ### MCP Server Testing
