@@ -171,7 +171,7 @@ hard-coding the table.
 ## Proxy mode
 
 PromptGuard can act as a transparent proxy for LLM providers.
-Set the LLM SDK's `base_url` to `https://api.promptguard.co/api/v1/proxy`
+Set the LLM SDK's `base_url` to `https://api.promptguard.co/api/v1`
 and pass both `X-API-Key` (PromptGuard) and `Authorization` (provider) headers.
 
 ```python
@@ -179,15 +179,20 @@ from openai import OpenAI
 
 client = OpenAI(
     api_key=os.environ["OPENAI_API_KEY"],
-    base_url="https://api.promptguard.co/api/v1/proxy/openai/v1",
+    base_url="https://api.promptguard.co/api/v1",
     default_headers={"X-API-Key": os.environ["PROMPTGUARD_API_KEY"]},
 )
 ```
 
+> Source: the proxy routes (`/chat/completions` and the rest) in
+> `backend/api/developer/proxy/requests/router.py`, mounted at `/api/v1` in
+> `backend/api/main.py`. The same routes are also mounted at `/api/v1/proxy`;
+> there is no per-provider path under either.
+
 ## Health check
 
 ```
-GET /health → { "status": "ok" }
+GET /health → { "status": "healthy", "timestamp": "..." }
 ```
 
 No authentication required.

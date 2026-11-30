@@ -35,7 +35,7 @@ Scan text for prompt injection, jailbreaks, toxicity, and other threats.
   "blocked": true,
   "decision": "allow | block | redact",
   "reason": "Prompt injection detected",
-  "threatType": "injection | jailbreak | toxicity | null",
+  "threatType": "prompt_injection | pii_leak | toxicity | ... | null",
   "confidence": 0.95,
   "eventId": "evt_abc123",
   "processingTimeMs": 42.5
@@ -98,16 +98,20 @@ Only `messages` is required. All other fields are optional.
   "decision": "allow | block | redact",
   "event_id": "evt_abc123",
   "confidence": 0.95,
-  "threat_type": "injection | null",
+  "threat_type": "prompt_injection | pii_leak | toxicity | ... | null",
   "redacted_messages": null,
   "threats": [
-    { "type": "injection", "confidence": 0.95, "details": "..." }
+    { "type": "prompt_injection", "confidence": 0.95, "details": "..." }
   ],
   "latency_ms": 38.2
 }
 ```
 
 When `decision` is `"redact"`, `redacted_messages` contains sanitized messages.
+
+Every threat type value is listed in the
+[API reference](references/api-reference.md#threat-types). Source: the
+`ThreatType` enum in `backend/api/shared/security/engine.py`.
 
 ## Code examples
 
