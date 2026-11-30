@@ -107,10 +107,9 @@ do not write a check that waits for one.
 
 > These values are the `ThreatType` enum in the platform's
 > `backend/api/shared/security/engine.py`: all 37 of them, verified against
-> that enum on 2026-09-01. They are **not** published in
-> `openapi-developer.json`, which types `threatType` as a bare nullable string,
-> so there is nothing to generate them from, and these tables are maintained by
-> hand. Verify against that enum before changing them, and diff the whole set
+> that enum on 2026-11-30. `openapi-developer.json` publishes the same enum as
+> its `ThreatType` schema, but types `threatType` itself as a bare nullable
+> string; these tables are maintained by hand. Verify against that enum before changing them, and diff the whole set
 > rather than spot-checking: the previous revision listed 17 of 37, all correct
 > and none missing-by-mistake, because the block added in 2026-04 was summarised
 > in prose instead of tabulated. See `AGENTS.md`.
@@ -125,18 +124,19 @@ common ones:
 `drivers_license`, `medical_license`, `aba_routing`, `us_itin`, `us_zip`,
 `medicare`, `api_key`
 
-Detection is not US-only: there are national-identifier patterns for the UK,
-Ireland, Spain, Italy, Australia, India, Korea, Poland, Singapore, Finland and
-Switzerland (`nhs_number`, `uk_nino`, `es_nif`, `it_fiscal_code`, `au_tfn`,
-`in_aadhaar`, `kr_rrn`, `pl_pesel`, `sg_nric_fin`, `fi_personal_id`, `ch_ahv`
-and others).
+Detection is not US-only: there are national-identifier patterns for Canada,
+the UK, Spain, Italy, Australia, India, Korea, Poland, Singapore, Finland,
+Denmark and Switzerland (`ca_sin`, `nhs_number`, `uk_nino`, `es_nif`, `it_fiscal_code`, `au_tfn`,
+`in_aadhaar`, `kr_rrn`, `pl_pesel`, `sg_nric_fin`, `fi_personal_id`, `dk_cpr`,
+`ch_ahv` and others).
 
 > Labels come from `PIIDetector` in the platform's
 > `backend/api/shared/security/detectors.py`, plus `api_key`, which is not a
 > PII entity, it comes from a separate detector, but is accepted in
 > `pii_types` and reported in `piiFound` alongside the rest. Every label named
 > above was verified against `PIIDetector.supported_type_names()` on
-> 2026-09-01; the list is a common-cases sample, not the full 47.
+> 2026-11-30; the list is a common-cases sample, not the full 49 (46 entity
+> types, plus the aliases `phone`, `ip` and `ip_address`).
 >
 > `pii_types` **does** narrow what gets redacted: name the types you want and
 > only those are replaced, an unknown one is a 400 rather than a silent
@@ -147,26 +147,29 @@ and others).
 
 ## Rate limits
 
-| Plan | Requests/month | Rate limit |
+| Plan | Monthly usage | Rate limit |
 |------|---------------|------------|
-| Free | 20,000 | 60 req/min |
-| Pro | 100,000 | 300 req/min |
-| Scale | 500,000 | 600 req/min |
-| Enterprise | Uncapped | 1,000 req/min |
+| Free | $5 of usage credit | 60 req/min |
+| Developer | $20 of usage credit, then list prices to a spend cap | 600 req/min |
+| Enterprise | Custom per contract | 1,000 req/min |
 
-Rate limits are **per minute**, not per second. Responses carry
-`X-RateLimit-Limit` (the plan's per-minute ceiling) and `X-RateLimit-Reset`
-(unix timestamp of the next window), read those for backoff rather than
-hard-coding the table.
+Rate limits are **per minute**, not per second, and per account, not per key: a
+second key does not add headroom. Responses carry `X-RateLimit-Limit` (requests
+per minute for the key: the plan's, or the key's own where that is lower),
+`X-RateLimit-Remaining` (what is left of it this window, when it was counted)
+and `X-RateLimit-Reset` (unix timestamp of the next window), read those for
+backoff rather than hard-coding the table. Developer's plan key on the wire is
+still `pro`.
 
-> Monthly limits are `PLAN_CONFIG` in the platform's
-> `backend/api/shared/billing/constants.py`; rate limits are
-> `PLAN_RATE_LIMITS` in `backend/api/shared/middleware/rate_limit_headers.py`.
-> Verified against both on 2026-09-01. The previous revision said Free was
-> 10,000/month at "10 req/s" and Pro "50 req/s", omitted Scale entirely, and
-> gave the unit as seconds, so every rate figure was overstated tenfold.
-> Enforcement is at the Cloud Armor / load-balancer layer; these values are
-> what the headers advertise.
+> Monthly credit is `PLAN_MONTHLY_CREDIT_USD`, plan names `PLAN_CONFIG` and rate
+> limits `PLAN_RATE_LIMITS`, all in the platform's
+> `backend/api/shared/billing/constants.py`. Verified against that file on
+> 2026-11-30. The headers are set in
+> `backend/api/shared/middleware/rate_limit_headers.py`, and the limit they
+> advertise is the one enforced, per account, by
+> `backend/api/shared/billing/plan_rate_limit.py`. The previous revision gave
+> monthly Request counts, the retired Scale plan, and 300 req/min for what is
+> now Developer.
 
 ## Proxy mode
 
