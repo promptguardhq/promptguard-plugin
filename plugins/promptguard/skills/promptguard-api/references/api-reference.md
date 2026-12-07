@@ -107,7 +107,7 @@ do not write a check that waits for one.
 
 > These values are the `ThreatType` enum in the platform's
 > `backend/api/shared/security/engine.py`: all 37 of them, verified against
-> that enum on 2026-09-01. They are **not** published in
+> that enum on 2026-12-07. They are **not** published in
 > `openapi-developer.json`, which types `threatType` as a bare nullable string,
 > so there is nothing to generate them from, and these tables are maintained by
 > hand. Verify against that enum before changing them, and diff the whole set
@@ -136,7 +136,8 @@ and others).
 > PII entity, it comes from a separate detector, but is accepted in
 > `pii_types` and reported in `piiFound` alongside the rest. Every label named
 > above was verified against `PIIDetector.supported_type_names()` on
-> 2026-09-01; the list is a common-cases sample, not the full 47.
+> 2026-12-07; the list is a common-cases sample, not the full 50 that
+> `pii_types` accepts (`api_key` plus the 49 names that method returns).
 >
 > `pii_types` **does** narrow what gets redacted: name the types you want and
 > only those are replaced, an unknown one is a 400 rather than a silent
