@@ -194,7 +194,9 @@ MCP documentation.
 
 ## MCP tools
 
-The plugin's MCP server is PromptGuard's hosted server. It has these tools:
+The plugin's MCP server is PromptGuard's hosted server. It has these tools. All
+but the last only read: they change none of your records, though a scan or a
+redaction counts against your plan.
 
 | Tool | Needs sign-in | Description |
 |------|---------------|-------------|
@@ -202,9 +204,18 @@ The plugin's MCP server is PromptGuard's hosted server. It has these tools:
 | `promptguard_redact` | yes | Redact PII (emails, phones, SSNs, credit cards, API keys) from text. |
 | `promptguard_status` | yes | Show whether you are signed in, and your plan. |
 | `promptguard_scan_code` | no | Find LLM SDK imports and clients in a piece of code you pass it. |
+| `promptguard_list_events` | yes | List your organization's recent security events, without any prompt text. |
+| `promptguard_get_usage` | yes | Show this month's usage against your plan. |
+| `promptguard_list_policies` | yes | List your organization's security policies. |
+| `promptguard_list_audit_log` | yes | List recent audit log entries. Needs a plan with audit logs. |
+| `promptguard_list_projects` | yes | List your projects and how each is configured. |
+| `promptguard_get_fleet_status` | yes | Show your Shadow AI fleet's status. Needs an organization admin. |
+| `promptguard_list_red_team_tests` | yes | List the attacks PromptGuard's security testing runs. Runs nothing. |
+| `promptguard_list_webhook_deliveries` | yes | List recent alert deliveries and whether each arrived. |
+| `promptguard_propose_suppression` | yes | Suppress one detection rule on one project until it expires, once you approve the call. |
 
-> Source: the tool definitions in `backend/api/chatgpt/mcp_server.py` in the
-> PromptGuard platform.
+> Source: `TOOL_TABLE` in `backend/api/chatgpt/tool_table.py` in the PromptGuard
+> platform, checked 2026-11-30.
 
 ## Add the local server too
 
@@ -266,6 +277,9 @@ the plugin's `promptguard`. It runs `promptguard mcp -t stdio`:
 - **`promptguard_scan_code`** sends the code you pass it to
   `api.promptguard.co`. It needs no sign-in.
 - **`promptguard_status`** sends nothing but the request itself.
+- **The other tools** send only their filters, or for
+  `promptguard_propose_suppression` the project, rule and expiry, to
+  `api.promptguard.co`.
 - **Signing in** goes through PromptGuard's Auth0 tenant
   (`dev-zefwlqziaprlzc11.us.auth0.com`) in your browser; your agent then holds
   the sign-in token and sends it with each tool call.
