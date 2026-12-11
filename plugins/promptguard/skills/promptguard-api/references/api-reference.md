@@ -135,8 +135,8 @@ Denmark and Switzerland (`ca_sin`, `nhs_number`, `uk_nino`, `es_nif`, `it_fiscal
 > PII entity, it comes from a separate detector, but is accepted in
 > `pii_types` and reported in `piiFound` alongside the rest. Every label named
 > above was verified against `PIIDetector.supported_type_names()` on
-> 2026-11-30; the list is a common-cases sample, not the full 49 (46 entity
-> types, plus the aliases `phone`, `ip` and `ip_address`).
+> 2026-12-07; the list is a common-cases sample, not the full 50 that
+> `pii_types` accepts (`api_key` plus the 49 names that method returns).
 >
 > `pii_types` **does** narrow what gets redacted: name the types you want and
 > only those are replaced, an unknown one is a 400 rather than a silent
