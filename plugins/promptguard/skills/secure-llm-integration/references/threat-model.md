@@ -70,8 +70,15 @@ LLM generates toxic, hateful, violent, or sexually explicit content in response 
 |--------|----------|------------|-------------------|
 | Prompt injection | Critical | High | Enabled (all plans) |
 | PII leakage | High | High | Enabled (all plans) |
-| Data exfiltration | High | Medium | Enabled (Pro+) |
-| Agent tool abuse | Critical | Medium | Enabled (Pro+) |
-| API key leakage | Medium | Medium | Enabled (Pro+) |
-| Toxicity | Medium | Medium | Enabled (Pro+) |
+| Data exfiltration | High | Medium | Enabled (all plans) |
+| Agent tool abuse | Critical | Medium | Enabled (paid plans) |
+| API key leakage | Medium | Medium | Enabled (all plans) |
+| Toxicity | Medium | Medium | Enabled (all plans) |
 | Denial of service | Low | Low | Enabled (all plans) |
+
+Every plan, Free included, detects the same threat types (`PLAN_THREAT_TYPES` in
+`backend/api/shared/billing/constants.py`); Enterprise and Shadow Enterprise add
+four multi-agent ones. Agent tool validation is the `agent_security`
+entitlement, which Developer, Enterprise, Shadow Team and Shadow Enterprise
+include (`PLAN_CONFIG` in the same file). There is no Pro plan: it is sold as
+Developer. Verified against the backend on 2026-12-13.
