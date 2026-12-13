@@ -13,6 +13,13 @@ survives three releases is a changelog nobody is maintaining.
 
 ## [Unreleased]
 
+### Fixed
+
+- The threat model reference said data exfiltration, API key leakage and
+  toxicity are detected only on "Pro+". Every plan, Free included, detects
+  them; agent tool validation is on every paid plan. There is no Pro plan: it
+  is sold as Developer.
+
 ## [1.7.1] - 2026-11-14
 
 ### Changed
