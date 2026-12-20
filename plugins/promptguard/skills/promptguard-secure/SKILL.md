@@ -76,6 +76,8 @@ import { init } from "promptguard-sdk";
 init({ apiKey: process.env.PROMPTGUARD_API_KEY });
 ```
 
+If the app uses ES modules (`"type": "module"`, or `.mjs`), also start it with `node --import promptguard-sdk/register <entry file>`: without it, provider calls are not scanned. If it uses the Vercel AI SDK, `init()` does not cover it: add its [PromptGuard integration](https://docs.promptguard.co/integrations/frameworks/vercel-ai) instead.
+
 ### Next.js (App Router)
 
 Create or update `instrumentation.ts` at the project root:

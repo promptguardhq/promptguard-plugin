@@ -15,10 +15,19 @@ survives three releases is a changelog nobody is maintaining.
 
 ### Fixed
 
+- The `secure-llm-integration` skill's Guard API examples did not run: they read
+  fields a scan result does not have, and called `scan` with the wrong argument
+  in Node.js. It also listed an `on_block` option neither SDK has.
+- **The skill said the SDKs refuse calls when a scan fails. By default they let
+  them through unscanned**, also when the API key is wrong. It now says so, and
+  how to change it.
+- The skills and the Cursor rule said `init()` covers the Vercel AI SDK, and did
+  not say that Node.js apps using ES modules need a loader.
+- The threat model reference claimed 94.9% F1 and no false positives. It now
+  gives the published figures, and says the Agent Security API is on every plan.
 - The threat model reference said data exfiltration, API key leakage and
   toxicity are detected only on "Pro+". Every plan, Free included, detects
-  them; agent tool validation is on every paid plan. There is no Pro plan: it
-  is sold as Developer.
+  them. There is no Pro plan: it is sold as Developer.
 
 ## [1.7.1] - 2026-11-14
 

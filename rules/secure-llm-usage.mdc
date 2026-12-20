@@ -6,7 +6,7 @@ alwaysApply: false
 
 secure-llm-usage:
 
-When writing or modifying code that imports or calls any LLM provider SDK, ensure PromptGuard is protecting those calls. The supported providers are: OpenAI, Anthropic, Google Generative AI (Gemini), Cohere, AWS Bedrock, LangChain, CrewAI, LlamaIndex, and Vercel AI SDK.
+When writing or modifying code that imports or calls any LLM provider SDK, ensure PromptGuard is protecting those calls. The supported providers are: OpenAI, Anthropic, Google Generative AI (Gemini), Cohere, AWS Bedrock, LangChain, CrewAI, LlamaIndex, and Vercel AI SDK. `init()` does not cover the Vercel AI SDK: use its [PromptGuard integration](https://docs.promptguard.co/integrations/frameworks/vercel-ai) or the proxy.
 
 ## Auto-instrumentation (preferred)
 
@@ -26,7 +26,7 @@ import { init } from "promptguard-sdk";
 init({ apiKey: process.env.PROMPTGUARD_API_KEY });
 ```
 
-Auto-instrumentation patches all supported LLM SDKs at runtime. Every call to `openai.chat.completions.create(...)`, `anthropic.messages.create(...)`, etc. is automatically scanned before reaching the provider.
+Auto-instrumentation patches the OpenAI, Anthropic, Google, Cohere and Bedrock SDKs at runtime. Each call to `openai.chat.completions.create(...)`, `anthropic.messages.create(...)`, etc. is scanned before reaching the provider. A Node.js app that uses ES modules must also start with `node --import promptguard-sdk/register`, or its calls are not scanned.
 
 ## Rules
 

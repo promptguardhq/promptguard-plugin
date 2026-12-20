@@ -10,7 +10,7 @@ Threat landscape for applications using large language models. Use this to asses
 
 **Risk**: High. Most common LLM attack vector. Can cause data exfiltration, unauthorized actions, reputation damage.
 
-**PromptGuard coverage**: 5-model ML ensemble, 94.9% F1-score, 100% precision (zero false positives on production traffic).
+**PromptGuard coverage**: pattern rules, ML classifiers and LLM judges. Measured F1 0.887, 99.1% precision, 80.3% recall and a 1.01% false-positive rate on 2,369 samples ([detection limits](https://docs.promptguard.co/security/detection-limits)). It misses some attacks: do not rely on it alone.
 
 ## PII leakage
 
@@ -71,14 +71,15 @@ LLM generates toxic, hateful, violent, or sexually explicit content in response 
 | Prompt injection | Critical | High | Enabled (all plans) |
 | PII leakage | High | High | Enabled (all plans) |
 | Data exfiltration | High | Medium | Enabled (all plans) |
-| Agent tool abuse | Critical | Medium | Enabled (paid plans) |
+| Agent tool abuse | Critical | Medium | When the app calls the Agent Security API (all plans) |
 | API key leakage | Medium | Medium | Enabled (all plans) |
 | Toxicity | Medium | Medium | Enabled (all plans) |
 | Denial of service | Low | Low | Enabled (all plans) |
 
 Every plan, Free included, detects the same threat types (`PLAN_THREAT_TYPES` in
 `backend/api/shared/billing/constants.py`); Enterprise and Shadow Enterprise add
-four multi-agent ones. Agent tool validation is the `agent_security`
-entitlement, which Developer, Enterprise, Shadow Team and Shadow Enterprise
-include (`PLAN_CONFIG` in the same file). There is no Pro plan: it is sold as
-Developer. Verified against the backend on 2026-12-13.
+four multi-agent ones. The Agent Security API (`/api/v1/agent/*`) checks no plan
+entitlement (`backend/api/developer/agent/router.py`). The dashboard's Agent
+Security page does: `agent_security`, which every plan but Free includes
+(`backend/api/consumer/agent/router.py`). There is no Pro plan: it is sold as
+Developer. Verified against the backend on 2026-12-19.
