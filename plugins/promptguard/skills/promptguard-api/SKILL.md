@@ -61,11 +61,18 @@ Remove PII from text (emails, phones, SSNs, credit cards, API keys).
 
 ```json
 {
-  "original": "Email me at john@example.com",
+  "original": "Email me at john@acme.io",
   "redacted": "Email me at [EMAIL_REDACTED]",
-  "piiFound": ["email"]
+  "piiFound": ["email"],
+  "skipped": []
 }
 ```
+
+An email at a reserved domain (`example.com`, `.test` and the like) is never
+redacted: it stays in the text and is listed in `skipped` with the reason
+`reserved_domain`. Test with a real-looking domain. Source: `RedactResponse` in
+`backend/api/developer/security/router.py` and `is_reserved_domain` in
+`backend/api/shared/security/redaction.py`.
 
 ### POST /guard
 
@@ -193,8 +200,8 @@ All endpoints return structured errors:
 {
   "error": {
     "message": "Human-readable description",
-    "type": "authentication_error | quota_exceeded | validation_error",
-    "code": "missing_api_key | monthly_quota_exceeded | invalid_request"
+    "type": "authentication_error | quota_exceeded | rate_limit_exceeded | invalid_request_error",
+    "code": "missing_api_key | monthly_quota_exceeded | rate_limit_exceeded | invalid_request"
   }
 }
 ```
@@ -203,7 +210,7 @@ All endpoints return structured errors:
 |--------|---------|
 | 401 | Missing or invalid `X-API-Key` |
 | 422 | Invalid request body |
-| 429 | Quota exceeded (includes `upgrade_url`) |
+| 429 | Per-minute rate limit, or monthly quota (which includes `upgrade_url`): branch on `error.code` |
 | 500 | Internal error (fail-open: LLM call proceeds) |
 
 ## SDK shortcuts
