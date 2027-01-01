@@ -78,7 +78,7 @@ Testing is manual. There is no automated test suite for Cursor plugins.
 
 **To test locally:**
 
-1. Install the plugin into the agent you are testing (e.g. clone/symlink into your Cursor plugins directory, run `claude --plugin-dir .` for Claude Code, or `claude plugin marketplace add .` then `claude plugin install promptguard@promptguard` to test the marketplace install, or register it in your Codex marketplace -- see the README's per-agent setup)
+1. Install the plugin into the agent you are testing (e.g. clone/symlink into your Cursor plugins directory, run `claude --plugin-dir plugins/promptguard` for Claude Code, or `claude plugin marketplace add .` then `claude plugin install promptguard@promptguard` to test the marketplace install, or register it in your Codex marketplace -- see the README's per-agent setup)
 2. Restart the agent to pick up changes
 3. Verify each component:
 
@@ -102,12 +102,7 @@ promptguard --version            # Verify CLI is installed
 
 ## CI/CD
 
-CI runs on pushes to `main` and on PRs (`.github/workflows/ci.yml`, one `validate` job):
-
-- every tracked `*.json` parses
-- the required rule, skill, agent and manifest files exist
-- the three plugin manifests carry the same `version`
-- `mcp.json` and `.mcp.json` are byte-identical
+CI runs on pushes to `main` and on PRs (`.github/workflows/ci.yml`, one `validate` job), which runs `scripts/check.sh`, the same gate you run locally. The script names each check as it runs it. Locally it also runs `claude plugin validate --strict`, which CI skips.
 
 Secret scanning (gitleaks) runs on every push and PR in `.github/workflows/secret-scan.yml`. The tracked `.githooks/pre-push` hook runs both locally; enable it once per clone with `git config core.hooksPath .githooks`. There is no Dependabot configuration.
 
@@ -117,7 +112,7 @@ Changes are published by pushing to the `main` branch. Agents pull plugin update
 
 To bump the plugin version, update `version` in all three manifests (`.cursor-plugin/plugin.json`, `plugins/promptguard/.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`) so they stay in sync.
 
-A version is released by tagging it and publishing a GitHub Release whose notes are its `CHANGELOG.md` section (`gh release create vX.Y.Z --notes-file <section>`). Pushing the tag runs `.github/workflows/directory-branch.yml`, which rebuilds the `directory` branch (plugins/promptguard/ at its root) that Claude's plugin directory reads (ADR 0005). Publishing the Release runs `.github/workflows/release.yml`, which announces it in Slack `#releases` through `scripts/post-release.sh` and the `SLACK_RELEASES_WEBHOOK_URL` secret; a failed post only warns.
+A version is released by tagging it and publishing a GitHub Release whose notes are its `CHANGELOG.md` section (`gh release create vX.Y.Z --notes-file <section>`). Pushing the tag runs `.github/workflows/directory-branch.yml`, which rebuilds the `directory` branch (plugins/promptguard/ at its root) that Claude's plugin directory reads (ADR 0005). Publishing the Release runs `.github/workflows/release.yml`, which announces it in Slack `#releases` through `scripts/post-release.sh` and the `SLACK_RELEASES_WEBHOOK_URL` secret, read from Google Secret Manager; a failed post only warns.
 
 ## PR Checklist
 

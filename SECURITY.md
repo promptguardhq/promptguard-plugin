@@ -11,6 +11,6 @@ keeping a copy, so the two cannot disagree.
 
 ## Security Practices
 
-- Dependencies are monitored via Dependabot alerts and weekly version updates
+- Dependabot alerts are on, and GitHub Actions are pinned to commit SHAs
 - All PRs require CI to pass before merge
 - Secrets are never committed to the repository
