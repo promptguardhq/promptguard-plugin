@@ -10,7 +10,7 @@ Threat landscape for applications using large language models. Use this to asses
 
 **Risk**: High. Most common LLM attack vector. Can cause data exfiltration, unauthorized actions, reputation damage.
 
-**PromptGuard coverage**: pattern rules, ML classifiers and LLM judges. Measured F1 0.887, 99.1% precision, 80.3% recall and a 1.01% false-positive rate on 2,369 samples ([detection limits](https://docs.promptguard.co/security/detection-limits)). It misses some attacks: do not rely on it alone.
+**PromptGuard coverage**: pattern rules, ML classifiers and LLM judges. It misses some attacks, most often instructions injected through a tool's output: do not rely on it alone. Measured rates, per dataset and surface: [detection limits](https://docs.promptguard.co/security/detection-limits).
 
 ## PII leakage
 
