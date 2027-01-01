@@ -39,7 +39,7 @@ Use this checklist when reviewing code that integrates LLMs for production deplo
 
 - [ ] PII redaction is enabled for any application handling personal data
 - [ ] Zero-retention mode is considered for applications under HIPAA, PCI-DSS, or GDPR
-- [ ] Conversation logs are retained per policy (Free: 24h, Pro: 7d, Scale: 30d, Enterprise: configurable)
+- [ ] Conversation logs are retained per policy (Free: 24 hours, Developer: 30 days, Enterprise: 90 days unless the contract sets another; source: `PLAN_LOG_RETENTION` and `FREE_TIER_LOG_RETENTION_HOURS` in the platform's `backend/api/shared/billing/constants.py`)
 - [ ] Data export and deletion endpoints exist for GDPR right-to-access and right-to-erasure
 
 ## Monitoring
