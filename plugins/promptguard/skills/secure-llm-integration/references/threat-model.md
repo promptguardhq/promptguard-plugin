@@ -77,9 +77,8 @@ LLM generates toxic, hateful, violent, or sexually explicit content in response 
 | Denial of service | Low | Low | Enabled (all plans) |
 
 Every plan, Free included, detects the same threat types (`PLAN_THREAT_TYPES` in
-`backend/api/shared/billing/constants.py`); Enterprise and Shadow Enterprise add
-four multi-agent ones. The Agent Security API (`/api/v1/agent/*`) checks no plan
+`backend/api/shared/billing/constants.py`). The Agent Security API (`/api/v1/agent/*`) checks no plan
 entitlement (`backend/api/developer/agent/router.py`). The dashboard's Agent
 Security page does: `agent_security`, which every plan but Free includes
 (`backend/api/consumer/agent/router.py`). There is no Pro plan: it is sold as
-Developer. Verified against the backend on 2026-12-19.
+Developer. Verified against the backend on 2027-01-01.

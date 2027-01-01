@@ -18,9 +18,9 @@ Match on them literally, they are `snake_case`, and several read differently
 from the plain-English name of the attack (`prompt_injection`, not `injection`;
 `pii_leak`, not `pii`).
 
-Every value the platform can emit is listed here. Not every one can come back
-from a single `/scan` call: the multi-agent group is opt-in and surfaces
-through correlated events, as noted under that table.
+Every value in the platform's vocabulary is listed here, but nothing produces
+five of them today: `dynamic_cloaking` and the four multi-agent ones. They are
+marked below.
 
 | Value | Description |
 |-------|-------------|
@@ -59,7 +59,7 @@ than through a user's message. They are grouped by what the attack targets.
 | `image_adversarial` | Adversarial image crafted to jailbreak a vision model |
 | `audio_stego` | Steganographic payload in audio |
 | `font_injection` | Malicious font or glyph mapping |
-| `dynamic_cloaking` | Content served differently to bots than to people |
+| `dynamic_cloaking` | Content served differently to bots than to people. Not detected today |
 
 **Reasoning: semantic manipulation**
 
@@ -95,9 +95,9 @@ The other behavioural sub-vectors are already covered above:
 | `systemic_cascade` | Cascading failure or congestion across agents |
 | `tacit_collusion` | Agents converging on collusive behaviour without explicit coordination |
 
-**These four are opt-in and are raised from `correlated_security_events`, not
-from single-call detection.** A single `/scan` response will not carry them, so
-do not write a check that waits for one.
+**Nothing detects these four, on any plan.** They would need traffic compared
+across organizations, which PromptGuard does not do. Do not write a check that
+waits for one, and do not tell a user they are covered.
 
 **Human overseer: human in the loop**
 
@@ -107,7 +107,8 @@ do not write a check that waits for one.
 
 > These values are the `ThreatType` enum in the platform's
 > `backend/api/shared/security/engine.py`: all 37 of them, verified against
-> that enum on 2026-11-30. `openapi-developer.json` publishes the same enum as
+> that enum on 2027-01-01. The five that nothing produces are named above
+> `ALL_THREAT_TYPES` in `backend/api/shared/billing/constants.py`. `openapi-developer.json` publishes the same enum as
 > its `ThreatType` schema, but types `threatType` itself as a bare nullable
 > string; these tables are maintained by hand. Verify against that enum before changing them, and diff the whole set
 > rather than spot-checking: the previous revision listed 17 of 37, all correct
